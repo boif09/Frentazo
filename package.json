@@ -1,0 +1,11 @@
+{
+  "name": "frentazo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego web de adivinar palabras con el móvil en la frente.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node smoke-test.js"
+  }
+}

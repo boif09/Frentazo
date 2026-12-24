@@ -1,0 +1,27 @@
+# /etc/nginx/sites-available/frentazo  (enlazar en sites-enabled)
+# Pasos previos en el servidor:
+#   1. DNS: registro A  frentazo.jusboif.es -> IP del servidor
+#   2. Certificado: certbot certonly --nginx -d frentazo.jusboif.es
+# Sin Authelia: el juego no guarda datos y así puede jugar cualquiera sin usuario.
+
+server {
+    listen 80;
+    server_name frentazo.jusboif.es;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name frentazo.jusboif.es;
+
+    ssl_certificate /etc/letsencrypt/live/frentazo.jusboif.es/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/frentazo.jusboif.es/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:3003;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+    }
+}

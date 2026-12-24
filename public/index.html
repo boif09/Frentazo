@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="El juego de adivinar palabras con el móvil en la frente." />
+  <title>Frentazo</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="home" class="app-shell">
+    <header class="hero">
+      <img src="icons/icon-192.png" alt="" width="76" height="76" />
+      <div>
+        <h1>Frentazo</h1>
+        <p class="subtitle">Móvil en la frente, y a adivinar con las pistas de los demás.</p>
+      </div>
+    </header>
+
+    <section class="panel options" aria-label="Opciones">
+      <fieldset>
+        <legend>Tiempo</legend>
+        <div class="segmented">
+          <label><input type="radio" name="seconds" value="60" /><span>60 s</span></label>
+          <label><input type="radio" name="seconds" value="90" /><span>90 s</span></label>
+          <label><input type="radio" name="seconds" value="120" /><span>2 min</span></label>
+        </div>
+      </fieldset>
+      <label class="switch"><input id="sound" type="checkbox" /><span>Sonido</span></label>
+      <label class="switch"><input id="touch" type="checkbox" /><span>Jugar con botones, sin inclinar</span></label>
+    </section>
+
+    <h2>Elige categoría</h2>
+    <div id="categories" class="categories"></div>
+  </main>
+
+  <main id="results" class="app-shell" hidden>
+    <section class="panel score">
+      <p id="resultCategory" class="eyebrow"></p>
+      <p id="score" class="score-number"></p>
+      <p id="scoreLabel" class="subtitle"></p>
+    </section>
+    <p class="subtitle">¿Se ha contado mal alguna? Tócala para cambiarla.</p>
+    <ul id="resultList" class="result-list"></ul>
+    <div class="actions">
+      <button id="again" type="button">Otra ronda</button>
+      <button id="goHome" type="button" class="secondary">Cambiar categoría</button>
+    </div>
+  </main>
+
+  <section id="game" hidden>
+    <div id="stage">
+      <button id="quit" type="button" class="secondary">Salir</button>
+      <p id="timer" role="timer"></p>
+      <div id="wordBox"><p id="word"></p></div>
+      <p id="help"></p>
+      <div id="touchButtons" hidden>
+        <button id="passButton" type="button">Pasar</button>
+        <button id="okButton" type="button">¡Acierto!</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
