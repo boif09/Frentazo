@@ -5,7 +5,7 @@ let game = null;
 
 function format(value, unit) {
   const number = (n) => n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
-  if (unit === 'año') return String(value);
+  if (unit === 'año' || !unit) return String(value);
   if (unit === 'kg' && value < 1) return `unos ${number(value * 1000)} g`;
   if (unit === 'kg' && value >= 1000) return `unas ${number(value / 1000)} toneladas`.replace('unas 1 toneladas', '1 tonelada');
   if (unit === 'años' && value < 1) return `unas ${Math.round(value * 52)} semanas`;
@@ -13,15 +13,20 @@ function format(value, unit) {
   return `unos ${number(value)} ${unit}`;
 }
 
-// Pareja con diferencia clara; los elementos no se repiten hasta que han salido casi todos.
-function nextPair() {
+// Empieza asequible y aprieta según los aciertos de cada jugador: así quien va mejor lo tiene más difícil.
+const levelOf = (player) => (player.score >= 6 ? 2 : player.score >= 2 ? 1 : 0);
+
+// Pareja igualada. Nada se repite hasta que no quedan parejas de su tema.
+function nextPair(level) {
   const topic = game.topic === MIX ? TOPICS[Math.floor(Math.random() * TOPICS.length)] : game.topic;
   const used = game.used[topic.id] ||= new Set();
   const search = () => {
-    for (const a of shuffle(topic.items)) {
-      if (used.has(a[0])) continue;
-      const b = shuffle(topic.items).find((x) => x !== a && !used.has(x[0]) && comparable(topic, a, x));
-      if (b) return [a, b];
+    const free = shuffle(topic.items.filter((item) => !used.has(item[0])));
+    for (let l = level; l >= 0; l -= 1) {
+      for (const a of free) {
+        const b = shuffle(free).find((x) => x !== a && comparable(topic, a, x, l));
+        if (b) return [a, b];
+      }
     }
     return null;
   };
@@ -44,7 +49,7 @@ function start(topic) {
 
 function ask() {
   const player = game.players[game.turn];
-  const { topic, pair } = nextPair();
+  const { topic, pair } = nextPair(levelOf(player));
   $('status').textContent = `${'❤️'.repeat(player.lives)}${'🖤'.repeat(LIVES - player.lives)}`;
   $('status').setAttribute('aria-label', `${player.lives} vidas`);
   $('turn').textContent = game.players.length > 1 ? `Turno de ${player.name}` : `Aciertos: ${player.score}`;

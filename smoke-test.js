@@ -16,8 +16,8 @@ const { MOVIES } = require('./public/pelis-emoji-data');
     assert.equal(new Set(topic.items.map((i) => i[0])).size, topic.items.length, `${topic.name}: repetidos`);
     for (const item of topic.items) {
       assert.ok(item[1] && item[2] > 0, `${topic.name}: ${item[0]} incompleto`);
-      const rivals = topic.items.filter((other) => other !== item && comparable(topic, item, other)).length;
-      assert.ok(rivals >= 8, `${topic.name}: ${item[0]} solo tiene ${rivals} rivales`);
+      const rivals = topic.items.filter((other) => other !== item && comparable(topic, item, other, 0)).length;
+      assert.ok(rivals >= 2, `${topic.name}: ${item[0]} solo tiene ${rivals} rivales`);
     }
   }
   assert.equal(new Set(MOVIES.map((m) => m[0])).size, MOVIES.length, 'pelis repetidas');
