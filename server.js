@@ -16,7 +16,7 @@ const CONTENT_TYPES = {
 };
 // Cada juego tiene su dirección: /frentazo sirve public/frentazo.html.
 const PAGES = { '/': '/index.html' };
-for (const game of ['frentazo', 'mas-o-menos', 'pelis-emoji', 'reflejos']) PAGES[`/${game}`] = `/${game}.html`;
+for (const game of ['frentazo', 'mas-o-menos', 'pelis-emoji', 'reflejos', 'bomba']) PAGES[`/${game}`] = `/${game}.html`;
 // Aparte de las páginas, solo se sirven estos archivos.
 const PUBLIC_FILES = /^\/([\w-]+\.js|styles\.css|manifest\.webmanifest|icons\/[\w-]+\.png)$/;
 

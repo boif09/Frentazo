@@ -10,6 +10,7 @@ La entrada es un menú y cada juego tiene su dirección:
 | `/mas-o-menos` | ¿Qué pesa más, qué es más alto, qué fue antes...? | `mas-o-menos.*`, `mas-o-menos-data.js` |
 | `/pelis-emoji` | Adivinar pelis y series por sus emojis | `pelis-emoji.*`, `pelis-emoji-data.js` |
 | `/reflejos` | Duelo de reflejos para dos | `reflejos.*` |
+| `/bomba` | Contestar antes de que explote, con el móvil en la mesa | `bomba.*`, `bomba-data.js` |
 
 Lo compartido (sonido, jugadores, clasificación) está en `common.js` y `styles.css`.
 Para añadir un juego: su `.html` y `.js`, la lista `PAGES` de `server.js`, `SHELL` de `sw.js` y una tarjeta en `index.html`.

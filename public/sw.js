@@ -9,6 +9,7 @@ const SHELL = [
   '/mas-o-menos', '/mas-o-menos.js', '/mas-o-menos-data.js',
   '/pelis-emoji', '/pelis-emoji.js', '/pelis-emoji-data.js',
   '/reflejos', '/reflejos.js',
+  '/bomba', '/bomba.js', '/bomba-data.js',
   '/common.js',
   '/styles.css',
   '/manifest.webmanifest',

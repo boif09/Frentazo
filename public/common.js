@@ -61,7 +61,7 @@ function screenTo(id) {
 }
 
 // ---------- Jugadores (la misma lista para todos los juegos) ----------
-const MAX_PLAYERS = 8;
+const MAX_PLAYERS = 12;
 let players = load('jugadores', { names: [] }).names;
 function setupPlayers(box) {
   const list = el('ul', { className: 'players' });

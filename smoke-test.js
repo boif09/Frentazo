@@ -2,6 +2,7 @@ const assert = require('assert/strict');
 const { server } = require('./server');
 const { CATEGORIES } = require('./public/frentazo-data');
 const { TOPICS, comparable } = require('./public/mas-o-menos-data');
+const { THEMES } = require('./public/bomba-data');
 const { MOVIES } = require('./public/pelis-emoji-data');
 
 (async () => {
@@ -20,6 +21,7 @@ const { MOVIES } = require('./public/pelis-emoji-data');
       assert.ok(rivals >= 2, `${topic.name}: ${item[0]} solo tiene ${rivals} rivales`);
     }
   }
+  assert.equal(new Set(THEMES).size, THEMES.length, 'temas de la bomba repetidos');
   assert.equal(new Set(MOVIES.map((m) => m[0])).size, MOVIES.length, 'pelis repetidas');
   assert.equal(new Set(MOVIES.map((m) => m[1])).size, MOVIES.length, 'emojis repetidos');
   assert.ok(MOVIES.every((m) => ['p', 's'].includes(m[2])), 'tipo de peli');
@@ -27,7 +29,7 @@ const { MOVIES } = require('./public/pelis-emoji-data');
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   const status = async (url) => (await fetch(base + url)).status;
-  for (const url of ['/', '/frentazo', '/mas-o-menos', '/pelis-emoji', '/reflejos', '/common.js', '/frentazo.js', '/frentazo-data.js', '/mas-o-menos.js', '/mas-o-menos-data.js', '/pelis-emoji.js', '/pelis-emoji-data.js', '/reflejos.js', '/styles.css', '/sw.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/api/health']) {
+  for (const url of ['/', '/frentazo', '/mas-o-menos', '/pelis-emoji', '/reflejos', '/bomba', '/bomba.js', '/bomba-data.js', '/common.js', '/frentazo.js', '/frentazo-data.js', '/mas-o-menos.js', '/mas-o-menos-data.js', '/pelis-emoji.js', '/pelis-emoji-data.js', '/reflejos.js', '/styles.css', '/sw.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/api/health']) {
     assert.equal(await status(url), 200, url);
   }
   for (const url of ['/server.js', '/constructor', '/frentazo.html', '/package.json', '/.git/config', '/..%2fserver.js', '/icons/no-existe.png']) {
@@ -39,5 +41,5 @@ const { MOVIES } = require('./public/pelis-emoji-data');
   const sw = await (await fetch(`${base}/sw.js`)).text();
   for (const url of sw.match(/SHELL = \[([^\]]+)/)[1].match(/\/[^']*/g)) assert.equal(await status(url), 200, `sw: ${url}`);
   server.close();
-  console.log(`OK: ${CATEGORIES.length} categorías, ${CATEGORIES.reduce((n, c) => n + c.words.length, 0)} palabras, ${TOPICS.length} temas, ${MOVIES.length} pelis`);
+  console.log(`OK: ${CATEGORIES.length} categorías, ${CATEGORIES.reduce((n, c) => n + c.words.length, 0)} palabras, ${TOPICS.length} temas, ${MOVIES.length} pelis, ${THEMES.length} temas de la bomba`);
 })().catch((error) => { console.error(error); process.exit(1); });
