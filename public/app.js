@@ -63,8 +63,9 @@ function beep(notes, length = 0.13) {
 // ---------- Inclinación ----------
 // `facing` indica hacia dónde mira la pantalla: 1 = techo, 0 = al frente (en la frente), -1 = suelo.
 // Se calcula con la gravedad, así que da igual hacia qué lado se gire el móvil.
-const NEUTRAL = 0.4;
-const TILTED = 0.68;
+// Los umbrales son el seno del ángulo de inclinación respecto a la vertical.
+const NEUTRAL = 0.45; // unos 27°: por debajo, el móvil ha vuelto a la frente
+const TILTED = 0.57; // unos 35°: por encima, cuenta como acierto o pasar
 const sensor = { ready: false, facing: 0, side: 0 };
 function onOrientation(event) {
   if (event.beta === null || event.gamma === null) return;
@@ -227,10 +228,10 @@ function answer(ok) {
   show(ok ? '¡Bien!' : 'Paso', '', ok ? 'ok' : 'pass');
   beep(ok ? [660, 990] : [260, 200]);
   navigator.vibrate?.(ok ? 120 : [50, 60, 50]);
-  // La siguiente palabra espera a que el móvil vuelva a la frente.
+  // Con sensor, la siguiente palabra sale en cuanto el móvil vuelve a la frente.
   later(() => {
     if (sensor.ready) { game.phase = 'return'; onTilt(); } else showWord();
-  }, 650);
+  }, sensor.ready ? 200 : 450);
 }
 
 function tick() {
