@@ -14,8 +14,11 @@ const CONTENT_TYPES = {
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png'
 };
-// Solo se sirven estos archivos.
-const PUBLIC_FILES = /^\/(index\.html|app\.js|words\.js|styles\.css|sw\.js|manifest\.webmanifest|icons\/[\w-]+\.png)$/;
+// Cada juego tiene su dirección: /frentazo sirve public/frentazo.html.
+const PAGES = { '/': '/index.html' };
+for (const game of ['frentazo', 'mas-o-menos', 'pelis-emoji', 'reflejos']) PAGES[`/${game}`] = `/${game}.html`;
+// Aparte de las páginas, solo se sirven estos archivos.
+const PUBLIC_FILES = /^\/([\w-]+\.js|styles\.css|manifest\.webmanifest|icons\/[\w-]+\.png)$/;
 
 function send(res, status, type, body) {
   // Siempre se revalida: tras un despliegue nadie se queda con una versión vieja (sobre todo sw.js).
@@ -27,8 +30,15 @@ const server = http.createServer(async (req, res) => {
   const pathname = req.url.split('?')[0];
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'text/plain; charset=utf-8', 'Método no permitido');
   if (pathname === '/api/health') return send(res, 200, 'application/json; charset=utf-8', '{"ok":true}');
-  const file = pathname === '/' ? '/index.html' : pathname;
-  if (!PUBLIC_FILES.test(file)) return send(res, 404, 'text/plain; charset=utf-8', 'No encontrado');
+  // Con barra final o mayúsculas (/Frentazo/) se lleva a la dirección buena.
+  const tidy = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (tidy !== pathname && Object.hasOwn(PAGES, tidy)) {
+    res.writeHead(302, { Location: tidy });
+    return res.end();
+  }
+  const isPage = Object.hasOwn(PAGES, pathname);
+  const file = isPage ? PAGES[pathname] : pathname;
+  if (!isPage && !PUBLIC_FILES.test(file)) return send(res, 404, 'text/plain; charset=utf-8', 'No encontrado');
   try {
     return send(res, 200, CONTENT_TYPES[path.extname(file)], await fs.readFile(path.join(PUBLIC, file)));
   } catch {

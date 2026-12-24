@@ -2,15 +2,18 @@
 // - Todo va primero a la red, así nunca se ve una versión vieja tras un despliegue.
 // - Sin red: archivos de la app desde la caché.
 // - Los errores y las redirecciones nunca se guardan.
-const CACHE = 'frentazo-v1';
+const CACHE = 'frentazo-v2';
 const SHELL = [
-  './',
-  'app.js',
-  'words.js',
-  'styles.css',
-  'manifest.webmanifest',
-  'icons/icon-192.png',
-  'icons/icon-512.png'
+  '/',
+  '/frentazo', '/frentazo.js', '/frentazo-data.js',
+  '/mas-o-menos', '/mas-o-menos.js', '/mas-o-menos-data.js',
+  '/pelis-emoji', '/pelis-emoji.js', '/pelis-emoji-data.js',
+  '/reflejos', '/reflejos.js',
+  '/common.js',
+  '/styles.css',
+  '/manifest.webmanifest',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png'
 ];
 
 const scopeUrl = new URL(self.registration.scope);
@@ -43,7 +46,7 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const key = request.mode === 'navigate' ? './' : request;
+    const key = request.mode === 'navigate' ? url.pathname : request;
     try {
       const response = await fetch(request);
       if (cacheable(response)) await cache.put(key, response.clone());

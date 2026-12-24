@@ -109,8 +109,80 @@ legend { float: left; padding: 0; }
 #wordBox { display: grid; place-items: center; min-height: 0; min-width: 0; overflow: hidden; }
 #word { font-weight: 900; line-height: 1.08; max-width: 100%; text-wrap: balance; }
 #help { font-size: 1.1rem; min-height: 1.4em; }
-#quit { position: absolute; top: 14px; left: max(44px, env(safe-area-inset-left), env(safe-area-inset-top)); padding: 0.5rem 0.9rem; }
+#stage #quit { position: absolute; top: 14px; left: max(44px, env(safe-area-inset-left), env(safe-area-inset-top)); padding: 0.5rem 0.9rem; }
 #touchButtons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 #touchButtons button { padding: 1rem; font-size: 1.25rem; }
 #passButton { background: #fdba74; }
 #okButton { background: #86efac; }
+
+/* ---------- Piezas comunes de los juegos ---------- */
+.back { color: var(--accent-2); font-weight: 700; text-decoration: none; justify-self: start; padding: 0.4rem 0; }
+.hero-emoji { font-size: 3.6rem; line-height: 1; }
+.center { text-align: center; }
+a.category { text-decoration: none; font-weight: 800; }
+.games { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.games .category { font-size: 1.25rem; }
+.games small { font-size: 0.95rem; }
+.games .tag { color: var(--accent); font-weight: 700; }
+.games .tag::before { content: "👥 "; }
+.big { padding: 1.1rem; font-size: 1.2rem; }
+
+.players { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.players:empty { display: none; }
+.players li { display: flex; align-items: center; padding-left: 0.9rem; border-radius: 12px; background: var(--panel-strong); font-weight: 700; }
+.players button { background: none; color: var(--muted); font-size: 1.3rem; line-height: 1; padding: 0.65rem 0.8rem; }
+.player-form { display: flex; gap: 0.6rem; margin-top: 0.8rem; }
+.player-form input {
+  flex: 1; min-width: 0; font: inherit; padding: 0.75rem 0.9rem; color: var(--text);
+  background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 12px;
+}
+
+.play { min-height: 100vh; min-height: 100dvh; align-content: start; }
+.play-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.play-bar button { padding: 0.5rem 0.9rem; }
+.turn { text-align: center; font-size: 1.3rem; font-weight: 800; color: var(--accent); min-height: 1.4em; }
+.question { text-align: center; font-size: clamp(1.6rem, 7vw, 2.4rem); line-height: 1.15; }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.versus button {
+  display: grid; align-content: center; justify-items: center; gap: 0.5rem; min-height: 13rem; padding: 1rem 0.6rem;
+  background: var(--panel); color: var(--text); border: 2px solid var(--border); border-radius: var(--radius); font-size: 1.15rem;
+}
+.versus button:disabled { cursor: default; }
+.versus .emoji { font-size: 3.6rem; line-height: 1.1; }
+.versus .value { font-size: 1.2rem; min-height: 1.4em; color: var(--accent-2); }
+.versus .right { border-color: #22c55e; background: rgba(34,197,94,0.22); }
+.versus .wrong { border-color: #ef4444; background: rgba(239,68,68,0.22); }
+.verdict { text-align: center; font-size: 1.2rem; font-weight: 700; min-height: 1.5em; }
+
+.emojis { text-align: center; font-size: clamp(3.4rem, 17vw, 6.5rem); line-height: 1.25; padding: 1.5rem 0 0.5rem; }
+.answer { text-align: center; font-size: clamp(1.4rem, 6.5vw, 2.3rem); font-weight: 800; min-height: 2.5em; line-height: 1.25; }
+.answer.masked { letter-spacing: 0.12em; color: var(--muted); }
+.actions-row { display: flex; gap: 0.8rem; }
+.actions-row button { flex: 1; padding: 1.1rem 0.6rem; }
+#scoring { display: grid; gap: 0.9rem; }
+.winners { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.winners button { padding: 1.1rem 0.6rem; }
+.winners .secondary { grid-column: 1 / -1; }
+
+.end-title { font-size: clamp(1.8rem, 8vw, 2.8rem); font-weight: 900; line-height: 1.15; color: var(--accent); }
+.ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ranking li { display: flex; justify-content: space-between; padding: 0.9rem 1.1rem; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; font-size: 1.1rem; }
+
+/* ---------- Duelo de reflejos ---------- */
+.rules { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+#duel { position: fixed; inset: 0; display: grid; grid-template-rows: 1fr auto 1fr; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#middle { display: grid; place-items: center; background: #0b1020; padding: 4px; }
+#middle button { padding: 0.35rem 1rem; }
+.side { display: grid; place-content: center; justify-items: center; gap: 0.6rem; text-align: center; padding: 1rem; background: #1d4ed8; cursor: pointer; }
+.side.flipped { transform: rotate(180deg); }
+.side .points { font-size: 5rem; font-weight: 900; line-height: 1; }
+.side .msg { white-space: pre-line; font-size: 1.5rem; font-weight: 800; min-height: 2.6em; }
+.side[data-color="ready"] { background: #0f766e; }
+.side[data-color="wait"] { background: #1e293b; }
+.side[data-color="go"] { background: #22c55e; color: #052e16; }
+.side[data-color="win"] { background: #15803d; }
+.side[data-color="lose"] { background: #b91c1c; }
+.side[data-color="amarillo"] { background: #eab308; color: #1c1917; }
+.side[data-color="rosa"] { background: #db2777; }
+.side[data-color="naranja"] { background: #ea580c; }
+.side[data-color="morado"] { background: #7c3aed; }

@@ -1,7 +1,7 @@
 {
   "name": "Frentazo",
   "short_name": "Frentazo",
-  "description": "El juego de adivinar palabras con el móvil en la frente.",
+  "description": "Juegos para jugar en casa con un solo móvil.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Dos jugadores, un móvil: gana el más rápido." />
+  <title>Duelo de reflejos</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main id="home" class="app-shell">
+    <a class="back" href="/">← Todos los juegos</a>
+    <header class="hero">
+      <span class="hero-emoji" aria-hidden="true">⚡</span>
+      <div>
+        <h1>Duelo de reflejos</h1>
+        <p class="subtitle">Dejad el móvil plano en la mesa, uno a cada lado.</p>
+      </div>
+    </header>
+    <section class="panel">
+      <ol class="rules">
+        <li>Espera a que tu lado se ponga <strong>verde</strong> y toca antes que tu rival.</li>
+        <li>Si tocas antes de tiempo, el punto es para el otro.</li>
+        <li>Cuidado: a veces sale otro color para engañarte.</li>
+      </ol>
+    </section>
+    <section class="panel options">
+      <fieldset>
+        <legend>Gana quien llegue a</legend>
+        <div class="segmented">
+          <label><input type="radio" name="goal" value="3" /><span>3</span></label>
+          <label><input type="radio" name="goal" value="5" /><span>5</span></label>
+          <label><input type="radio" name="goal" value="10" /><span>10</span></label>
+        </div>
+      </fieldset>
+      <label class="switch"><input id="tricks" type="checkbox" /><span>Colores trampa</span></label>
+    </section>
+    <button id="start" type="button" class="big">Empezar</button>
+  </main>
+
+  <section id="duel" hidden>
+    <div id="side0" class="side flipped"><p class="points"></p><p class="msg"></p></div>
+    <div id="middle"><button id="quit" type="button" class="secondary">Salir</button></div>
+    <div id="side1" class="side"><p class="points"></p><p class="msg"></p></div>
+  </section>
+
+  <script src="/common.js"></script>
+  <script src="/reflejos.js"></script>
+</body>
+</html>

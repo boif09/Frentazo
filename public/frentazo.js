@@ -1,23 +1,11 @@
-const $ = (id) => document.getElementById(id);
 const STORE = 'frentazo';
 const MIX = { id: 'mezcla', name: 'Mezcla', emoji: '🎲', hint: 'Un poco de todo', words: [...new Set(CATEGORIES.flatMap((c) => c.words))] };
 const ALL = [MIX, ...CATEGORIES];
 
 // ---------- Ajustes y palabras ya vistas (solo en este dispositivo) ----------
-const saved = { seconds: 60, sound: true, touch: false, seen: {} };
-try { Object.assign(saved, JSON.parse(localStorage.getItem(STORE)) || {}); } catch { /* sin datos guardados */ }
-function save() {
-  try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* modo privado */ }
-}
-
-function shuffle(list) {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+const saved = load(STORE, { seconds: 60, sound: true, touch: false, seen: {} });
+soundOn = saved.sound;
+const save = () => store(STORE, saved);
 
 // Una palabra no se repite hasta que han salido todas las de su categoría.
 function nextWord() {
@@ -34,30 +22,6 @@ function nextWord() {
   (saved.seen[game.category.id] ||= []).push(word);
   save();
   return word;
-}
-
-// ---------- Sonido ----------
-let audio = null;
-function unlockAudio() {
-  const Context = window.AudioContext || window.webkitAudioContext;
-  if (!saved.sound || !Context) return;
-  audio ||= new Context();
-  audio.resume().catch(() => {});
-}
-function beep(notes, length = 0.13) {
-  if (!saved.sound || !audio) return;
-  notes.forEach((frequency, i) => {
-    const start = audio.currentTime + i * length;
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    oscillator.frequency.value = frequency;
-    oscillator.type = 'triangle';
-    gain.gain.setValueAtTime(0.35, start);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + length);
-    oscillator.connect(gain).connect(audio.destination);
-    oscillator.start(start);
-    oscillator.stop(start + length);
-  });
 }
 
 // ---------- Inclinación ----------
@@ -88,10 +52,6 @@ async function startSensor() {
 }
 
 // ---------- Pantalla ----------
-let wakeLock = null;
-async function keepAwake() {
-  try { wakeLock = await navigator.wakeLock.request('screen'); } catch { /* no disponible */ }
-}
 async function enterFullscreen() {
   try {
     await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
@@ -141,11 +101,6 @@ function show(text, help = '', mood = '') {
   $('game').className = mood;
   fitWord();
 }
-function screenTo(id) {
-  for (const name of ['home', 'results', 'game']) $(name).hidden = name !== id;
-  window.scrollTo(0, 0);
-}
-
 // ---------- Partida ----------
 // Fases: wait (colocarse el móvil) → count (3, 2, 1) → play ⇄ feedback → end
 const game = { phase: 'off', round: 0, category: null, queue: [], word: '', log: [], left: 0, deadline: 0 };
@@ -309,7 +264,7 @@ for (const input of document.querySelectorAll('[name=seconds]')) {
 }
 for (const id of ['sound', 'touch']) {
   $(id).checked = saved[id];
-  $(id).addEventListener('change', () => { saved[id] = $(id).checked; save(); });
+  $(id).addEventListener('change', () => { saved[id] = $(id).checked; soundOn = saved.sound; save(); });
 }
 
 $('okButton').addEventListener('click', () => answer(true));
@@ -345,5 +300,3 @@ document.addEventListener('visibilitychange', () => {
     keepAwake();
   }
 });
-
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

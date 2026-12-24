@@ -1,8 +1,20 @@
-# Frentazo
+# Frentazo · Juegos
 
-Juego web de adivinar palabras con el móvil en la frente. Sin dependencias ni base de datos.
+Juegos web para jugar en casa con un solo móvil. Sin dependencias ni base de datos.
+La entrada es un menú y cada juego tiene su dirección:
 
-## Cómo se juega
+| Dirección | Juego | Archivos en `public/` |
+|---|---|---|
+| `/` | Menú | `index.html` |
+| `/frentazo` | Adivinar palabras con el móvil en la frente | `frentazo.*`, `frentazo-data.js` |
+| `/mas-o-menos` | ¿Qué pesa más, qué es más alto, qué fue antes...? | `mas-o-menos.*`, `mas-o-menos-data.js` |
+| `/pelis-emoji` | Adivinar pelis y series por sus emojis | `pelis-emoji.*`, `pelis-emoji-data.js` |
+| `/reflejos` | Duelo de reflejos para dos | `reflejos.*` |
+
+Lo compartido (sonido, jugadores, clasificación) está en `common.js` y `styles.css`.
+Para añadir un juego: su `.html` y `.js`, la lista `PAGES` de `server.js`, `SHELL` de `sw.js` y una tarjeta en `index.html`.
+
+## Cómo se juega a Frentazo
 
 1. Elige categoría y ponte el móvil apaisado en la frente: la cuenta atrás empieza sola.
 2. Los demás te dan pistas o hacen mímica.
@@ -21,9 +33,9 @@ npm test
 
 El sensor de inclinación solo funciona con HTTPS (o en `localhost`).
 
-## Añadir palabras
+## Añadir contenido
 
-Están en `public/words.js`, una lista por categoría.
+Palabras, comparaciones y pelis están en los archivos `public/*-data.js`. `npm test` avisa de repetidos.
 
 ## App instalable (PWA)
 
