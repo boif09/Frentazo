@@ -94,6 +94,7 @@ async function keepAwake() {
 async function enterFullscreen() {
   try {
     await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    if (game.phase === 'off') return leaveFullscreen(); // se ha salido mientras tanto
     await screen.orientation.lock('landscape');
   } catch { /* iPhone y ordenador: se gira con CSS */ }
 }
@@ -162,8 +163,8 @@ async function start(category) {
   Object.assign(game, { phase: 'starting', category, queue: [], word: '', log: [], left: saved.seconds * 1000 });
   unlockAudio();
   await startSensor(); // antes que nada: iPhone exige que siga siendo parte del toque
-  await enterFullscreen();
   if (round !== game.round) return;
+  enterFullscreen(); // sin await: en Chrome de Android puede no responder nunca y dejaría el juego sin abrir
   keepAwake();
   screenTo('game');
   $('timer').textContent = '';
